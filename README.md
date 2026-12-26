@@ -22,9 +22,8 @@
 
 <img src="assets/bar-work.svg" width="100%" alt="Experience and stack">
 
-<p align="center">
-  <img src="assets/experience.svg" width="49%" alt="Internships: Tech Mahindra, DonutTech, Sortyx, Prodigy InfoTech, Retech Solutions">
-  <img src="assets/stack.svg" width="49%" alt="Python, React, FastAPI, TensorFlow and more">
-</p>
+<img src="assets/stack.svg" width="100%" alt="Skills: Python, Java, JavaScript, C++, React.js, Node.js, FastAPI, Flask, MongoDB, SQL, TensorFlow and more">
+
+<img src="assets/experience.svg" width="100%" alt="Experience: Tech Mahindra, DonutTech and Sortyx internships">
 
 <img src="assets/shooter.svg" width="100%" alt="Contribution graph as a space shooter">
