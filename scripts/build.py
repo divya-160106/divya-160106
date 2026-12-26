@@ -1,5 +1,5 @@
 """Draws every SVG. Runs with no packages; set GITHUB_TOKEN for live numbers."""
-import json, os, pathlib, urllib.request
+import json, os, pathlib, textwrap, urllib.request
 from html import escape
 USER = "divya-160106"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -98,10 +98,45 @@ for n, label in [("site", "Portfolio"), ("github", "GitHub"), ("linkedin", "Link
                  ("leetcode", "LeetCode"), ("medium", "Medium"), ("goodreads", "Goodreads")]:
     button("btn-"+n, label, n == "site")
 bar("bar-repos", "BUS 01 // SELECTED REPOSITORIES", "04 REPOS")
-bar("bar-work", "BUS 02 // EXPERIENCE + STACK", "05 INTERNSHIPS")
+bar("bar-work", "BUS 02 // STACK + EXPERIENCE", "SKILLS + LATEST 3 ROLES")
 card("argus-pro", "U2 · PYTHON", "Argus_Pro", ["Warehouse congestion prediction with a", "GRU model, ONNX, FastAPI and React."], "TP1 // MACHINE LEARNING", MINT)
 card("quill", "U3 · AI AGENT", "Quill", ["RAG chatbot about my work, built with", "LangChain, ChromaDB, FastAPI and React."], "TP2 // GEN AI", "#38bdf8")
 card("clio", "U4 · FULL STACK", "Clio", ["AI-powered book discovery with", "React, FastAPI, MongoDB and GraphQL."], "TP3 // FULL STACK", "#f59e0b")
 card("logistic-ai", "U5 · OPTIMIZATION", "LogisticAI", ["Final-mile route optimization with", "Q-learning, 2-opt, FastAPI and React."], "TP4 // REINFORCEMENT LEARNING", GOLD)
-card("experience", "U6 · EXPERIENCE", "Internships", ["Tech Mahindra · AI/ML, 2026", "DonutTech · Software, 2025", "Sortyx · Web, 2025", "Prodigy InfoTech · Android, 2025"], "Retech Solutions · ML, 2025", MINT)
-card("stack", "U7 · SKILLS", "Stack", ["Python · Java · JavaScript · C++", "React · Node · FastAPI · Flask", "MongoDB · SQL · Firebase · ChromaDB", "TensorFlow · OpenCV · LangChain"], "B.Tech CSBS · CGPA 8.9", "#38bdf8")
+def stack():
+    rows = [("Languages", "Python, Java, JavaScript, C++"),
+        ("Frontend", "React.js, HTML5, CSS3, Tailwind CSS, Vite, Figma"),
+        ("Backend", "Node.js, Express.js, FastAPI, Flask, REST APIs, GraphQL, JWT Auth"),
+        ("Databases", "MongoDB, SQL, Firebase, ChromaDB, Cloudinary"),
+        ("AI / ML & Data", "TensorFlow, Keras, ONNX Runtime, ResNet50, OpenCV, LangChain, RAG, Pandas, YOLO, PyQt5"),
+        ("Core CS", "Data Structures & Algorithms, OOP, Operating Systems, DBMS"),
+        ("Tools & Platforms", "Git, GitHub, Postman, Power BI, MS Excel, Selenium, BeautifulSoup, Vercel, Render")]
+    b = text(36, 34, "SKILLS", 14, MINT, 'font-weight="bold"') + f'<path d="M28 46H850" stroke="{LINE}"/>'
+    for i, (k, v) in enumerate(rows):
+        b += text(32, 72+i*26, k, 12, GOLD, 'font-weight="bold"') + text(180, 72+i*26, v, 12, INK)
+    board("stack", 878, 252, b)
+
+def experience():
+    jobs = [("AI/ML Developer Intern", "Tech Mahindra Limited", "Jul 2026 – Aug 2026", [
+        "Developed and deployed machine learning solutions for warehouse congestion prediction using Python, TensorFlow/Keras, FastAPI, React.js, MongoDB, and ONNX Runtime.",
+        "Built data preprocessing pipelines, trained and optimized GRU-based models, developed REST APIs for real-time inference, and integrated prediction services with full-stack applications."]),
+      ("Software Developer Intern", "DonutTech Private Limited", "Aug 2025 – Oct 2025", [
+        "Modernized the company website end-to-end, collaborating with cross-functional teams to debug, test, and enhance user-facing modules built with React, HTML, CSS, and JavaScript.",
+        "Contributed to an AI-Powered IT Return Support Service Agent by building browser-level automation with Python, Selenium, and BeautifulSoup, optimizing the client-side experience within the Chromium environment."]),
+      ("Web Developer Intern", "Sortyx Ventures Private Limited", "Jul 2025 – Aug 2025", [
+        "Built multiple internal dashboards and contributed to the e-commerce website for YuvaIOT using React, HTML, CSS, JavaScript, and Figma.",
+        "Scraped large volumes of sensor data from The Things Network (TTN) into Firebase and used a YOLO model with PyQt5 to help automate a smart-bin IoT prototype. Redesigned the company logo and product catalogue in Figma."])]
+    b = text(36, 34, "EXPERIENCE", 14, MINT, 'font-weight="bold"') + f'<path d="M28 46H850" stroke="{LINE}"/>'
+    y = 72
+    for role, company, dates, points in jobs:
+        b += text(32, y, f"{role} — {company}", 13, GOLD, 'font-weight="bold"') + text(846, y, dates, 11, DIM, 'text-anchor="end"')
+        y += 22
+        for point in points:
+            for i, line in enumerate(textwrap.wrap(point, 104)):
+                b += text(32 if i == 0 else 46, y, ("• " if i == 0 else "") + line, 12, "#c3d9cd")
+                y += 17
+            y += 3
+        y += 16
+    board("experience", 878, y, b)
+
+stack(); experience()
