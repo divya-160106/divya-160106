@@ -13,7 +13,7 @@ def board(name, w, h, body, holes=True):
     out = box(1, 1, w-2, h-2, BG, GOLD, 8) + box(8, 8, w-16, h-16, "none", LINE)
     if holes:
         for x in (18, w-18):
-            for y in (18, h-18):
+            for y in ((18, h-18) if h > 60 else (h//2,)):
                 out += f'<circle cx="{x}" cy="{y}" r="5" fill="none" stroke="{GOLD}" stroke-width="3"/>'
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
            f'font-family="Consolas,Menlo,monospace">{out}{body}</svg>')
@@ -46,7 +46,7 @@ def header(d):
     for i, s in enumerate(["I'm a designer and a developer in the fields of Machine Learning, App",
                            "and web design and development. Additionally, I am a business developer."]):
         b += text(28, 141+i*19, s, 13, "#c3d9cd")
-    b += box(28, 188, 552, 30) + text(40, 207, "BUS:", 11, INK) + text(72, 207, "Python · JavaScript · React · FastAPI · TensorFlow", 11, GOLD)
+    b += box(28, 188, 552, 30) + text(40, 207, "BUS:", 11, INK) + text(72, 207, "Python · React · MongoDB · FastAPI", 11, GOLD)
     # chip with pins and gold dot portrait
     for i in range(6):
         p = 694+i*14
