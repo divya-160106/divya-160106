@@ -57,11 +57,7 @@ def header(d):
         for x, c in enumerate(row):
             b += f'<rect x="{697+x*1.75}" y="{87+y*1.75}" width="1.5" height="1.5" fill="{GOLD}" opacity="{0.08+int(c)*0.23:.2f}"/>'
     b += text(732, 204, "U1 · D1-SOC · 3.3V", 9, DIM, 'text-anchor="middle"')
-    for i, (label, val) in enumerate([("REPOS", d["repos"]), ("STARS", d["stars"]), ("FOLLOW", d["followers"]), ("CORE", "AI / ML")]):
-        x = 28+i*208
-        b += box(x, 236, 192, 46, PANEL, GOLD) + f'<circle cx="{x+13}" cy="251" r="3" fill="{GOLD}"/>'
-        b += text(x+22, 254, f"PIN 0{i+1} · {label}", 9, DIM) + text(x+12, 274, val, 15, INK, 'font-weight="bold"')
-    board("header", 878, 306, b)
+    board("header", 878, 236, b)
 
 def button(name, label, primary=False):
     w = len(label)*8+44
@@ -98,12 +94,14 @@ def shooter(d):
 
 d = live()
 header(d); shooter(d)
-button("btn-site", "divyasree-manikandan.vercel.app", True); button("btn-user", "@"+USER); button("btn-login", "Login_Component")
+for n, label in [("site", "Portfolio"), ("github", "GitHub"), ("linkedin", "LinkedIn"),
+                 ("leetcode", "LeetCode"), ("medium", "Medium"), ("goodreads", "Goodreads")]:
+    button("btn-"+n, label, n == "site")
 bar("bar-repos", "BUS 01 // SELECTED REPOSITORIES", "04 REPOS")
 bar("bar-work", "BUS 02 // EXPERIENCE + STACK", "05 INTERNSHIPS")
-card("argus-pro", "U2 · PYTHON", "Argus_Pro", ["Warehouse congestion prediction with a", "GRU model, ONNX, FastAPI and React."], "TP1 // ML · LIVE DEMO", MINT)
-card("argus", "U3 · PYTHON", "Argus", ["ML-based warehouse congestion", "prediction system."], "TP2 // ML · OSS", "#38bdf8")
-card("clio", "U4 · JAVASCRIPT", "Clio", ["AI-powered book discovery with", "React, FastAPI, MongoDB and GraphQL."], "TP3 // FULL STACK · LIVE DEMO", "#f59e0b")
-card("login", "U5 · COMPONENT", "Login_Component", ["Open-source repository by @"+USER+"."], "TP4 // OSS", GOLD)
+card("argus-pro", "U2 · PYTHON", "Argus_Pro", ["Warehouse congestion prediction with a", "GRU model, ONNX, FastAPI and React."], "TP1 // MACHINE LEARNING", MINT)
+card("quill", "U3 · AI AGENT", "Quill", ["RAG chatbot about my work, built with", "LangChain, ChromaDB, FastAPI and React."], "TP2 // GEN AI", "#38bdf8")
+card("clio", "U4 · FULL STACK", "Clio", ["AI-powered book discovery with", "React, FastAPI, MongoDB and GraphQL."], "TP3 // FULL STACK", "#f59e0b")
+card("logistic-ai", "U5 · OPTIMIZATION", "LogisticAI", ["Final-mile route optimization with", "Q-learning, 2-opt, FastAPI and React."], "TP4 // REINFORCEMENT LEARNING", GOLD)
 card("experience", "U6 · EXPERIENCE", "Internships", ["Tech Mahindra · AI/ML, 2026", "DonutTech · Software, 2025", "Sortyx · Web, 2025", "Prodigy InfoTech · Android, 2025"], "Retech Solutions · ML, 2025", MINT)
 card("stack", "U7 · SKILLS", "Stack", ["Python · Java · JavaScript · C++", "React · Node · FastAPI · Flask", "MongoDB · SQL · Firebase · ChromaDB", "TensorFlow · OpenCV · LangChain"], "B.Tech CSBS · CGPA 8.9", "#38bdf8")
