@@ -43,9 +43,8 @@ def header(d):
     b += f'<path d="M18 36H860M30 44H197L215 62H582M582 124H645L665 104H672M582 164H645L665 144H672" fill="none" stroke="{LINE}"/>'
     b += text(28, 66, "SILKSCREEN // DIVYASREE MANIKANDAN", 11, MINT, 'font-weight="bold"')
     b += text(28, 110, "DIVYA-160106", 38, INK, 'font-weight="bold"')
-    for i, s in enumerate(["I'm a designer and a developer in the fields of Machine Learning, App",
-                           "and web design and development. Additionally, I am a business developer."]):
-        b += text(28, 141+i*19, s, 13, "#c3d9cd")
+    b += text(28, 143, "You bring the problem, I bring the deployed link.", 17, INK, 'font-weight="bold"')
+    b += text(28, 169, "AI + full-stack developer. Open to software roles, 2027.", 13, "#c3d9cd")
     b += box(28, 188, 552, 30) + text(40, 207, "BUS:", 11, INK) + text(72, 207, "Python · React · MongoDB · FastAPI", 11, GOLD)
     # chip with pins and gold dot portrait
     for i in range(6):
