@@ -20,8 +20,8 @@
 <img src="assets/bar-work.svg" width="100%" alt="Experience and stack">
 
 <p align="center">
-  <img src="assets/experience.svg" width="49%" alt="Internships: Tech Mahindra, DonutTech, Sortyx, Prodigy InfoTech, Retech Solutions">
-  <img src="assets/stack.svg" width="49%" alt="Python, React, FastAPI, TensorFlow and more">
+  <img src="assets/experience.svg" width="49%" alt="Internships">
+  <img src="assets/stack.svg" width="49%" alt="Skills">
 </p>
 
 <img src="assets/shooter.svg" width="100%" alt="Contribution graph as a space shooter">
